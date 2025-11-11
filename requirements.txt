@@ -1,0 +1,6 @@
+google-generativeai
+fastapi
+uvicorn[standard]
+pydantic
+requests
+python-dotenv

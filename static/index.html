@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>zuno AI</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div class="brand">
+        <h1>AI Chat Dashboard</h1>
+        <small class="sub">Chat · Weather · Date & Time</small>
+      </div>
+      <div class="meta">
+        <div id="datetime" class="chip">Loading date & time…</div>
+      </div>
+    </header>
+
+    <section class="panel grid">
+      <div class="card chat-card">
+        <div class="card-head">
+          <h2>Chat</h2>
+          <div class="controls">
+            <button id="btnClearHistory" title="Clear local history">Clear</button>
+          </div>
+        </div>
+
+        <div id="chatWindow" class="chat-window"></div>
+
+        <div class="chat-controls">
+          <textarea id="userInput" placeholder="Type your message and press Enter" rows="1"></textarea>
+          <button id="sendBtn">Send</button>
+        </div>
+      </div>
+
+      <div class="card weather-card">
+        <div class="card-head">
+          <h2>Weather (manual)</h2>
+        </div>
+
+        <div class="card-body">
+          <div class="weather-controls">
+            <input id="cityInput" placeholder="Enter city (e.g., Mumbai)" />
+            <button id="btnFetch">Get</button>
+          </div>
+
+          <div id="weatherResult" class="weather-result">
+            <p class="hint">No data yet — enter a city.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <small>Built for you — dark & professional ✨</small>
+    </footer>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
