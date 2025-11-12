@@ -25,9 +25,28 @@ GOOGLE_API_KEY = "AIzaSyB7XHMSLiLtLlM5-i-a8p8q0qdaDQvp2ow"
 _model: Optional[Any] = None
 _configured = False
 
+from weather_tool import get_weather
+weather_tool={"function_declarations": [
+        {
+            "name": "get_weather",
+            "description": "Get current weather information for a city",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "city": {"type": "string", "description": "City name"},
+                    "unit": {
+                        "type": "string",
+                        "enum": ["metric", "imperial"],
+                        "description": "Temperature unit (metric for Celsius, imperial for Fahrenheit)"
+                    },
+                },
+                "required": ["city"],
+            },
+        }
+    ]}
 if GOOGLE_API_KEY:
     genai.configure(api_key=GOOGLE_API_KEY)
-    _model = genai.GenerativeModel("gemini-2.5-flash")
+    _model = genai.GenerativeModel(model_name="gemini-2.5-flash",tools=[weather_tool],)
     _configured = True
 
 
@@ -55,6 +74,7 @@ def append_history(role: str, text: str) -> None:
 def ask_gemini(user_message: str, context_history: List[Dict[str, str]] = None, retries: int = 3, backoff: float = 2.0) -> str:
     """
     Send a message to the Gemini API and return the response.
+    Supports tool calling for weather information.
     
     Args:
         user_message: The user's input text.
@@ -93,7 +113,56 @@ def ask_gemini(user_message: str, context_history: List[Dict[str, str]] = None, 
     for attempt in range(1, retries + 1):
         try:
             response = _model.generate_content(prompt)
-            # Extract text from response, with defensive fallbacks.
+            
+            # Handle tool calls in a loop
+            while response.candidates and response.candidates[0].content.parts:
+                part = response.candidates[0].content.parts[0]
+                
+                # Check if this is a tool use part
+                if hasattr(part, 'function_call') and part.function_call:
+                    tool_name = part.function_call.name
+                    tool_args = part.function_call.args
+                    
+                    # Execute the weather tool
+                    if tool_name == "get_weather":
+                        tool_result = get_weather(
+                            city=tool_args.get("city"),
+                            unit=tool_args.get("unit", "metric")
+                        )
+                        
+                        # Build messages list for next request
+                        messages = []
+                        
+                        # Add user message
+                        messages.append(genai.protos.Content(
+                            role="user",
+                            parts=[genai.protos.Part(text=user_message)]
+                        ))
+                        
+                        # Add assistant response with function call
+                        messages.append(response.candidates[0].content)
+                        
+                        # Add function response
+                        messages.append(genai.protos.Content(
+                            role="user",
+                            parts=[genai.protos.Part(
+                                function_response=genai.protos.FunctionResponse(
+                                    name="get_weather",
+                                    response=tool_result
+                                )
+                            )]
+                        ))
+                        
+                        # Continue the conversation
+                        response = _model.generate_content(messages)
+                    else:
+                        # Unknown tool, break
+                        break
+                else:
+                    # Not a function call, exit the loop
+                    break
+            
+            # Extract text from final response
             text = getattr(response, "text", None)
             if text is None:
                 text = getattr(response, "content", None)

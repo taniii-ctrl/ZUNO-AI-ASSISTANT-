@@ -6,63 +6,79 @@
     },
     {
       "role": "assistant",
-      "text": "Hi there! How can I help you today?"
+      "text": "Hello! How can I help you today?"
     },
     {
       "role": "user",
-      "text": "HELLO"
+      "text": "samaj sakte ho ?"
     },
     {
       "role": "assistant",
-      "text": "Hello back! Is there anything I can help you with today, or just saying hi? 😊"
+      "text": "हाँ, मैं समझ सकता हूँ। मैं आपकी क्या मदद कर सकता हूँ?"
     },
     {
       "role": "user",
-      "text": "WHAT IS THE CAPITAL OF JAPAN"
+      "text": "joke bolo ek"
     },
     {
       "role": "assistant",
-      "text": "The capital of Japan is **Tokyo**."
+      "text": "मैं एक मज़ाकिया चीज़ नहीं हूँ, लेकिन मैं आपके लिए एक मज़ाकिया बात कर सकता हूँ:\n\nएक बिल्ली एक पेड़ पर चढ़ गई और नीचे नहीं आ पा रही थी। उसने सोचा, \"मुझे क्या करना चाहिए? मैं यहाँ से कैसे उतरूँ?\" तभी उसे एक कुत्ता दिखाई दिया। बिल्ली ने कुत्ते से कहा, \"क्या तुम मेरी मदद कर सकते हो? मैं इस पेड़ से नीचे नहीं आ पा रही हूँ।\" कुत्ते ने कहा, \"ज़रूर! मैं तुम्हारी मदद करूँगा।\" कुत्ता पेड़ पर चढ़ गया और बिल्ली के पास पहुँच गया। बिल्ली ने पूछा, \"अब क्या?\" कुत्ते ने कहा, \"अब हम दोनों यहाँ फँस गए!\""
     },
     {
       "role": "user",
-      "text": "WHAT DID I JUST ASK YOU"
+      "text": "achhaaaa"
     },
     {
       "role": "assistant",
-      "text": "You just asked me: \"WHAT IS THE CAPITAL OF JAPAN\"."
+      "text": "क्या आप कुछ और जानना चाहेंगे?"
     },
     {
       "role": "user",
-      "text": "WHAT IS THE TIME NOW"
+      "text": "weather batao"
     },
     {
       "role": "assistant",
-      "text": "I don't know your specific location, so I can't tell you the local time precisely.\n\nHowever, the current **UTC (Coordinated Universal Time)** is **[Insert Current UTC Time and Date Here]**.\n\nYou can usually see the current time on your device (computer, phone, etc.) or by doing a quick search for \"current time in [your city/region]\"."
+      "text": "किस शहर का मौसम जानना चाहते हैं?"
     },
     {
       "role": "user",
-      "text": "HELLO"
+      "text": "kolkata"
     },
     {
       "role": "assistant",
-      "text": "Hello again! How can I help you this time? 😊"
+      "text": "The weather in Kolkata is haze with a temperature of 19.97 degrees Celsius, 77% humidity, and a wind speed of 2.06 m/s."
     },
     {
       "role": "user",
-      "text": "CAPITAL OF JAPAN"
+      "text": "okk"
     },
     {
       "role": "assistant",
-      "text": "The capital of Japan is **Tokyo**."
+      "text": "क्या मैं आपके लिए कुछ और मदद कर सकता हूँ?"
     },
     {
       "role": "user",
-      "text": "WHAT DID I ASK YOU"
+      "text": "mumbai"
     },
     {
       "role": "assistant",
-      "text": "You just asked me: \"CAPITAL OF JAPAN\"."
+      "text": "The weather in Mumbai is 27.99 degrees Celsius, with smoke and a wind speed of 4.12 m/s. The humidity is 42%."
+    },
+    {
+      "role": "user",
+      "text": "hahahahaahah"
+    },
+    {
+      "role": "assistant",
+      "text": "मुझे खुशी है कि आपको यह पसंद आया! क्या मैं आपके लिए कुछ और कर सकता हूँ?"
+    },
+    {
+      "role": "user",
+      "text": "nwhi bye"
+    },
+    {
+      "role": "assistant",
+      "text": "अलविदा! आपका दिन शुभ हो!"
     }
   ]
 }

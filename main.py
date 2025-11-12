@@ -53,37 +53,3 @@ def get_datetime():
         "time": now.strftime("%I:%M:%S %p"),
         "timestamp": int(now.timestamp())
     }
-
-@app.get("/api/weather")
-def get_weather(city: Optional[str] = Query(None), lat: Optional[float] = Query(None), lon: Optional[float] = Query(None)):
-    if not OPENWEATHER_API_KEY:
-        raise HTTPException(status_code=500, detail="OpenWeather API key not configured (OPENWEATHER_API_KEY).")
-    base = "https://api.openweathermap.org/data/2.5/weather"
-    params = {"appid": OPENWEATHER_API_KEY, "units": "metric"}
-    if city:
-        params["q"] = city
-    elif lat is not None and lon is not None:
-        params["lat"] = lat
-        params["lon"] = lon
-    else:
-        raise HTTPException(status_code=400, detail="Provide `city` or both `lat` and `lon`.")
-    resp = requests.get(base, params=params, timeout=10)
-    if resp.status_code != 200:
-        raise HTTPException(status_code=resp.status_code, detail=resp.text)
-    data = resp.json()
-    out = {
-        "location": f"{data.get('name','')}, {data.get('sys',{{}}).get('country','')}",
-        "coords": data.get("coord"),
-        "temp": data["main"]["temp"],
-        "feels_like": data["main"].get("feels_like"),
-        "humidity": data["main"].get("humidity"),
-        "pressure": data["main"].get("pressure"),
-        "weather": {
-            "main": data["weather"][0]["main"],
-            "description": data["weather"][0]["description"],
-            "icon": data["weather"][0]["icon"],
-            "icon_url": f"http://openweathermap.org/img/wn/{data['weather'][0]['icon']}@2x.png"
-        },
-        "wind": data.get("wind")
-    }
-    return JSONResponse(content=out)
